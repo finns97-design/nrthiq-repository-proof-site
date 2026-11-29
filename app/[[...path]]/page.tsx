@@ -35,7 +35,9 @@ export default async function ContentRoute({ params }: Params) {
   const listed = page.path === "/services" || page.path === "/blog" ? listing(page.path) : [];
   return (
     <article>
-      {/* The body's one `#` line is the page's one H1. Nothing above or below adds another. */}
+      {/* A page's body carries its one `#` line, which is its one H1. AN ARTICLE'S DOES NOT: its title is its one H1,
+          printed here and nowhere else (NRTHIQ's article file contract, kind "article"). Nothing else adds another. */}
+      {page.kind === "article" ? <h1>{page.title}</h1> : null}
       <div dangerouslySetInnerHTML={{ __html: html }} />
       {page.byline ? <p style={{ color: "#5b6472", fontSize: 14 }}>By {page.byline}</p> : null}
       {listed.length > 0 ? (
